@@ -1,0 +1,121 @@
+   <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+
+    <script type="module">
+        import { GoogleGenerativeAI, } from "@google/generative-ai";
+
+        // 1. Replace with your actual API Key
+        const API_KEY = "AIzaSyCrfdKGdjCTvqdGdBYZYB0NWv9X3gNE2JY";
+        const genAI = new GoogleGenerativeAI(API_KEY);
+
+        // Helper to play the Base64 audio
+        // function playAudio(base64) {
+        //     const audioSrc = `data:audio/wav;base64,${base64}`;
+        //     const audio = new Audio(audioSrc);
+        //     audio.play();
+        // }
+
+        // window.speakStory = async function () {
+        //     const outputDiv = document.getElementById("output");
+        //     outputDiv.innerText = "Generating audio story...";
+
+        //     const model = genAI.getGenerativeModel({
+        //         model: "gemma-4-26b-a4b-it"
+        //     });
+
+        //     try {
+        //         const result = await model.generateContent({
+        //             contents: [{
+        //                 role: "user",
+        //                 parts: [{ text: "Hello! I am a friendly robot. [excited] Let's play a game!" }]
+        //             }],
+        //             generationConfig: {
+        //                 responseModalities: ["AUDIO"],
+        //                 speechConfig: {
+        //                     voiceConfig: { // Updated field name
+        //                         prebuiltVoiceConfig: {
+        //                             voiceName: "Puck" // Options: Puck, Charon, Kore, Fenrir
+        //                         }
+        //                     }
+        //                 }
+        //             }
+        //         });
+
+        //         console.log("Full response:", JSON.stringify(result.response, null, 2));
+
+        //         // Extract the audio data
+        //         const audioPart = result.response.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        //         if (audioPart && audioPart.inlineData && audioPart.inlineData.data) {
+        //             const audioBase64 = audioPart.inlineData.data;
+        //             playAudio(audioBase64);
+        //             outputDiv.innerText = "Playing audio story...";
+        //         } else {
+        //             console.warn("No inlineData found in parts", result.response.candidates?.[0]?.content?.parts);
+        //             outputDiv.innerText = "No audio data received. Check console for response details.";
+        //         }
+        //     } catch (error) {
+        //         console.error("TTS Error:", error);
+        //         outputDiv.innerText = "TTS Error: " + error.message;
+        //     }
+        // }
+
+        window.runGemma = async function () {
+            const prompt = document.getElementById("userInput").value;
+            const outputDiv = document.getElementById("output");
+            const outputDiv1 = document.getElementById("output1");
+
+            if (!prompt) return alert("Please enter a prompt");
+
+            outputDiv.innerText = "Gemma is thinking...";
+
+            try {
+                // 2. Specify the Gemma model (e.g., gemma-2-9b-it or gemma-2-27b-it)
+                const model = genAI.getGenerativeModel({
+                    model: "gemma-4-26b-a4b-it", systemInstruction: "Output raw JSON only. No markdown, no talk, No prose.", generationConfig: {
+                        responseMimeType: "application/json", // Forces JSON mode
+                    }
+                },);
+                const result = await model.generateContent(prompt);
+                const response = await result.response;
+                console.log(response?.candidates?.[0]?.content?.parts?.[1]?.text);
+
+                const text = response.text();
+                outputDiv1.innerText = response?.candidates?.[0]?.content?.parts?.[1]?.text;
+
+                outputDiv.innerText = text;
+            } catch (error) {
+                console.error(error);
+                outputDiv.innerText = "Error: " + error.message;
+            }
+        }
+
+        // window.runGemma = async function () {
+        //     const outputDiv = document.getElementById("output");
+        //     outputDiv.innerText = ""; // Clear previous
+
+        //     const model = genAI.getGenerativeModel({
+        //         model: "gemma-4-26b-a4b-it", // Flash is better for strict JSON speed
+        //         systemInstruction: "Output raw JSON only. No markdown. No prose.",
+        //     });
+
+        //     const prompt = "Provide a JSON for a kids story about a robot in 3 nodes.";
+
+        //     try {
+        //         // Use generateContentStream for streaming
+        //         const result = await model.generateContentStream(prompt);
+
+        //         for await (const chunk of result.stream) {
+        //             const chunkText = chunk.text();
+        //             // Append the chunk to the UI in real-time
+        //             outputDiv.innerText += chunkText;
+        //         }
+        //     } catch (error) {
+        //         outputDiv.innerText = "Error: " + error.message;
+        //     }
+        // }
+    </script>

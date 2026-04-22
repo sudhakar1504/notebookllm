@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — change colors/sizes here to update the
+   entire UI. Tailwind utility classes are generated from these.
+   ============================================================ */
+@theme {
+  /* Brand */
+  --color-brand-50:  #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-900: #312e81;
+
+  /* Sidebar */
+  --color-sidebar:       #1e1b4b;
+  --color-sidebar-hover: #312e81;
+  --color-sidebar-border: rgba(255,255,255,0.07);
+
+  /* View accent colors */
+  --color-view-mindmap:   #6366f1;
+  --color-view-cards:     #3b82f6;
+  --color-view-keypoints: #10b981;
+  --color-view-flow:      #f59e0b;
+  --color-view-qa:        #ec4899;
+  --color-view-audio:     #8b5cf6;
+  --color-view-quiz:      #f97316;
+  --color-view-syllable:  #f97316;
+
+  /* Surface / Background */
+  --color-surface:  #ffffff;
+  --color-bg:       #f1f5f9;
+  --color-border:   #e2e8f0;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radius */
+  --radius-xl:  0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); background: var(--color-bg); }
+
+/* Scrollbar utility */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Card flip */
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+
+
+.sidebar-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
