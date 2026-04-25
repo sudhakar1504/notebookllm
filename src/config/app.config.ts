@@ -20,7 +20,7 @@ export const APP_CONFIG = {
   //  so it is not committed to git.
   //
   ai: {
-    apiKey: "AIzaSyCrfdKGdjCTvqdGdBYZYB0NWv9X3gNE2JY",  // fallback key (move to .env.local in production)
+    apiKey: "AIzaSyCrfdKGdjCTvqdGdBYZYB0NWv9X3gNE2JY1504",  // fallback key (move to .env.local in production)
     model: "gemma-4-26b-a4b-it",                          // Gemma model via Google AI Studio
     temperature: 0.4,                                     // lower = more consistent JSON
     maxOutputTokens: 8192,
